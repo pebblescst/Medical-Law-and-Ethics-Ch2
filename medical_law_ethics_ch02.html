@@ -1,0 +1,603 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Law &amp; Ethics — Chapter 2</title>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { box-sizing:border-box; margin:0; padding:0; }
+  :root {
+    --indigo:  #3730A3; --indigo-lt:#E0E7FF; --indigo-dk:#1E1B4B;
+    --blue:    #1D4ED8; --blue-lt:  #DBEAFE; --blue-dk:  #1E3A8A;
+    --teal:    #0E7490; --teal-lt:  #CFFAFE; --teal-dk:  #083344;
+    --green:   #166534; --green-lt: #DCFCE7; --green-dk: #052E16;
+    --amber:   #B45309; --amber-lt: #FEF3C7; --amber-dk: #451A03;
+    --coral:   #C2410C; --coral-lt: #FFEDD5; --coral-dk: #431407;
+    --violet:  #6D28D9; --violet-lt:#EDE9FE; --violet-dk:#2E1065;
+    --rose:    #9D174D; --rose-lt:  #FCE7F3; --rose-dk:  #500724;
+    --slate:   #334155; --slate-lt: #F1F5F9; --slate-dk: #0F172A;
+    --red:     #991B1B; --red-lt:   #FEE2E2; --red-dk:   #450A0A;
+    --gray-50: #F9FAFB; --gray-100: #F3F4F6; --gray-200: #E5E7EB;
+    --gray-400:#9CA3AF; --gray-600: #4B5563; --gray-700: #374151; --black:#111827;
+    --font:'DM Sans',sans-serif; --mono:'DM Mono',monospace;
+    --radius:10px; --radius-sm:6px;
+  }
+  body { font-family:var(--font); background:var(--gray-50); color:var(--black); }
+  .module { max-width:860px; margin:0 auto; padding:2rem 1.5rem 4rem; }
+  .module-header { background:var(--indigo-dk); border-radius:var(--radius); padding:1.75rem 2rem; margin-bottom:1.5rem; display:flex; gap:1.5rem; align-items:flex-start; }
+  .header-icon { width:52px; height:52px; border-radius:var(--radius-sm); background:rgba(255,255,255,0.12); display:flex; align-items:center; justify-content:center; flex-shrink:0; }
+  .header-icon svg { width:28px; height:28px; stroke:#fff; fill:none; stroke-width:1.8; stroke-linecap:round; stroke-linejoin:round; }
+  .header-text h1 { font-size:20px; font-weight:600; color:#fff; }
+  .header-text p  { font-size:13px; color:#A5B4FC; margin-top:3px; }
+  .progress-wrap { margin-top:14px; display:flex; align-items:center; gap:10px; }
+  .progress-bg   { flex:1; height:5px; background:rgba(255,255,255,0.2); border-radius:3px; overflow:hidden; }
+  .progress-fill { height:100%; background:#818CF8; border-radius:3px; transition:width 0.5s; width:0%; }
+  .progress-label { font-size:12px; color:#A5B4FC; white-space:nowrap; }
+  .nav-row { display:flex; gap:6px; flex-wrap:wrap; margin-bottom:1.5rem; }
+  .tab { padding:7px 16px; font-size:13px; font-family:var(--font); font-weight:500; border:1px solid var(--gray-200); border-radius:100px; background:#fff; color:var(--gray-600); cursor:pointer; transition:all 0.15s; }
+  .tab:hover  { border-color:var(--indigo); color:var(--indigo); }
+  .tab.active { background:var(--indigo); border-color:var(--indigo); color:#fff; }
+  .section { display:none; }
+  .section.active { display:block; animation:fadeIn 0.2s ease; }
+  @keyframes fadeIn { from{opacity:0;transform:translateY(6px)} to{opacity:1;transform:none} }
+  .card { background:#fff; border:1px solid var(--gray-200); border-radius:var(--radius); padding:1.25rem 1.5rem; margin-bottom:1rem; }
+  .card-title { font-size:14px; font-weight:600; margin-bottom:12px; }
+  .two-col   { display:grid; grid-template-columns:1fr 1fr; gap:1rem; }
+  .three-col { display:grid; grid-template-columns:1fr 1fr 1fr; gap:1rem; }
+  @media(max-width:620px){ .two-col,.three-col { grid-template-columns:1fr } }
+  .badge { font-size:11px; font-weight:600; padding:2px 8px; border-radius:20px; }
+  .badge-indigo { background:var(--indigo-lt); color:var(--indigo-dk); }
+  .badge-blue   { background:var(--blue-lt);   color:var(--blue-dk); }
+  .badge-teal   { background:var(--teal-lt);   color:var(--teal-dk); }
+  .badge-green  { background:var(--green-lt);  color:var(--green-dk); }
+  .badge-amber  { background:var(--amber-lt);  color:var(--amber-dk); }
+  .badge-violet { background:var(--violet-lt); color:var(--violet-dk); }
+  .badge-red    { background:var(--red-lt);    color:var(--red-dk); }
+  .badge-slate  { background:var(--slate-lt);  color:var(--slate-dk); }
+  .badge-coral  { background:var(--coral-lt);  color:var(--coral-dk); }
+  .badge-rose   { background:var(--rose-lt);   color:var(--rose-dk); }
+  .tip { border-radius:var(--radius-sm); padding:10px 14px; font-size:13px; line-height:1.6; margin-top:10px; }
+  .tip.indigo { background:var(--indigo-lt); color:var(--indigo-dk); border-left:3px solid var(--indigo); }
+  .tip.blue   { background:var(--blue-lt);   color:var(--blue-dk);   border-left:3px solid var(--blue); }
+  .tip.teal   { background:var(--teal-lt);   color:var(--teal-dk);   border-left:3px solid var(--teal); }
+  .tip.green  { background:var(--green-lt);  color:var(--green-dk);  border-left:3px solid var(--green); }
+  .tip.amber  { background:var(--amber-lt);  color:var(--amber-dk);  border-left:3px solid var(--amber); }
+  .tip.violet { background:var(--violet-lt); color:var(--violet-dk); border-left:3px solid var(--violet); }
+  .tip.coral  { background:var(--coral-lt);  color:var(--coral-dk);  border-left:3px solid var(--coral); }
+  .tip.red    { background:var(--red-lt);    color:var(--red-dk);    border-left:3px solid var(--red); }
+  .tip.rose   { background:var(--rose-lt);   color:var(--rose-dk);   border-left:3px solid var(--rose); }
+  .tip.slate  { background:var(--slate-lt);  color:var(--slate-dk);  border-left:3px solid var(--slate); }
+  .vs-item { border:1px solid var(--gray-200); border-radius:var(--radius-sm); padding:10px 12px; }
+  .vs-head { font-size:11px; font-weight:700; text-transform:uppercase; letter-spacing:0.06em; margin-bottom:4px; }
+  .vs-body { font-size:13px; color:var(--gray-600); line-height:1.5; }
+  .pitem { display:flex; gap:10px; align-items:flex-start; padding:9px 0; border-bottom:1px solid var(--gray-200); }
+  .pitem:last-child { border-bottom:none; padding-bottom:0; }
+  .pitem:first-child { padding-top:0; }
+  .pname { font-size:13.5px; font-weight:600; color:var(--black); }
+  .pdef  { font-size:12.5px; color:var(--gray-600); margin-top:2px; line-height:1.4; }
+  /* Maslow pyramid */
+  .pyramid { display:flex; flex-direction:column; gap:4px; }
+  .pyr-level { border-radius:var(--radius-sm); padding:11px 16px; display:flex; align-items:center; gap:12px; }
+  .pyr-num   { width:28px; height:28px; border-radius:50%; font-size:12px; font-weight:700; display:flex; align-items:center; justify-content:center; flex-shrink:0; background:rgba(255,255,255,0.3); }
+  .pyr-title { font-size:13px; font-weight:700; }
+  .pyr-body  { font-size:11.5px; opacity:0.85; line-height:1.3; margin-top:2px; }
+  /* Kohlberg levels */
+  .kohl-level { border-radius:var(--radius-sm); padding:12px 14px; margin-bottom:6px; }
+  .kohl-label { font-size:11px; font-weight:700; text-transform:uppercase; letter-spacing:.06em; opacity:0.75; margin-bottom:3px; }
+  .kohl-name  { font-size:14px; font-weight:700; margin-bottom:5px; }
+  .kohl-body  { font-size:12.5px; opacity:0.85; line-height:1.5; }
+  /* Piaget stages */
+  .piaget-row { display:flex; gap:10px; align-items:flex-start; padding:9px 0; border-bottom:1px solid var(--gray-200); }
+  .piaget-row:last-child { border-bottom:none; }
+  .piaget-dot { width:10px; height:10px; border-radius:50%; flex-shrink:0; margin-top:4px; background:var(--teal); }
+  .piaget-stage { font-size:13px; font-weight:600; color:var(--black); min-width:130px; flex-shrink:0; }
+  .piaget-body  { font-size:12.5px; color:var(--gray-600); line-height:1.4; }
+  /* Theory compare */
+  .theory-card { border-radius:var(--radius-sm); padding:14px 16px; }
+  .theory-icon { font-size:26px; margin-bottom:8px; }
+  .theory-tag  { font-size:11px; font-weight:700; text-transform:uppercase; letter-spacing:.06em; opacity:0.7; margin-bottom:4px; }
+  .theory-name { font-size:15px; font-weight:700; margin-bottom:6px; }
+  .theory-body { font-size:12.5px; opacity:0.85; line-height:1.55; }
+  /* Steps */
+  .step-row { display:flex; gap:12px; align-items:flex-start; padding:9px 0; border-bottom:1px solid var(--gray-200); }
+  .step-row:last-child { border-bottom:none; }
+  .step-num  { width:28px; height:28px; border-radius:50%; font-size:12px; font-weight:700; display:flex; align-items:center; justify-content:center; flex-shrink:0; background:var(--indigo-lt); color:var(--indigo-dk); }
+  .step-title { font-size:13px; font-weight:600; color:var(--black); margin-bottom:2px; }
+  .step-body  { font-size:12px; color:var(--gray-600); line-height:1.4; }
+  /* Principle cards */
+  .prin-card { border-radius:var(--radius-sm); padding:13px 15px; border:1px solid var(--gray-200); }
+  .prin-icon  { font-size:26px; margin-bottom:6px; }
+  .prin-title { font-size:13.5px; font-weight:700; margin-bottom:4px; }
+  .prin-latin { font-size:11px; font-style:italic; opacity:0.7; margin-bottom:6px; }
+  .prin-body  { font-size:12px; color:var(--gray-600); line-height:1.5; }
+  /* Flashcards */
+  .fc-nav { display:flex; align-items:center; gap:12px; margin-bottom:1rem; }
+  .fc-counter { font-size:13px; color:var(--gray-400); flex:1; text-align:center; }
+  .fc-btn { width:36px; height:36px; border:1px solid var(--gray-200); border-radius:50%; background:#fff; cursor:pointer; display:flex; align-items:center; justify-content:center; color:var(--gray-600); font-size:16px; transition:all 0.15s; }
+  .fc-btn:hover { border-color:var(--indigo); color:var(--indigo); }
+  .flip-wrap { perspective:1000px; height:170px; cursor:pointer; user-select:none; }
+  .flip-inner { width:100%; height:100%; position:relative; transform-style:preserve-3d; transition:transform 0.5s cubic-bezier(.4,0,.2,1); }
+  .flip-inner.flipped { transform:rotateY(180deg); }
+  .flip-front,.flip-back { position:absolute; inset:0; backface-visibility:hidden; border-radius:var(--radius); display:flex; flex-direction:column; align-items:center; justify-content:center; padding:1.5rem; text-align:center; border:1px solid var(--gray-200); }
+  .flip-front { background:#fff; }
+  .flip-back  { background:var(--indigo-lt); border-color:#A5B4FC; transform:rotateY(180deg); }
+  .flip-term { font-size:20px; font-weight:600; color:var(--black); line-height:1.3; }
+  .flip-hint { font-size:11px; color:var(--gray-400); margin-top:6px; text-transform:uppercase; letter-spacing:0.06em; }
+  .flip-def  { font-size:14px; font-weight:600; color:var(--indigo-dk); line-height:1.4; }
+  .flip-ex   { font-size:12px; color:var(--indigo); margin-top:6px; line-height:1.4; }
+  .fc-shuffle { padding:6px 14px; font-size:12px; font-family:var(--font); border:1px solid var(--gray-200); border-radius:100px; background:#fff; color:var(--gray-600); cursor:pointer; margin-left:auto; display:block; margin-bottom:10px; }
+  .fc-shuffle:hover { border-color:var(--indigo); color:var(--indigo); }
+  .quiz-progress { display:flex; gap:4px; flex-wrap:wrap; margin-bottom:1.25rem; }
+  .q-dot { width:10px; height:10px; border-radius:50%; background:var(--gray-200); }
+  .q-dot.pass { background:var(--indigo); }
+  .q-dot.fail { background:#E24B4A; }
+  .quiz-q-text { font-size:16px; font-weight:600; margin-bottom:1rem; line-height:1.5; }
+  .quiz-opts { display:flex; flex-direction:column; gap:8px; margin-bottom:1rem; }
+  .q-opt { padding:11px 16px; border:1px solid var(--gray-200); border-radius:var(--radius-sm); background:#fff; font-size:14px; font-family:var(--font); cursor:pointer; text-align:left; transition:all 0.15s; }
+  .q-opt:hover:not(:disabled) { border-color:var(--indigo); background:var(--indigo-lt); }
+  .q-opt.correct { background:var(--green-lt); border-color:var(--green); color:var(--green-dk); font-weight:500; }
+  .q-opt.wrong   { background:#FCEBEB; border-color:#E24B4A; color:#501313; }
+  .q-fb { font-size:13px; padding:9px 14px; border-radius:var(--radius-sm); margin-bottom:1rem; }
+  .q-fb.correct { background:var(--green-lt); color:var(--green-dk); }
+  .q-fb.wrong   { background:#FCEBEB; color:#501313; }
+  .quiz-next { padding:9px 20px; font-size:13px; font-family:var(--font); font-weight:500; border:1px solid var(--gray-200); border-radius:100px; background:#fff; cursor:pointer; }
+  .score-wrap { text-align:center; padding:2rem 0 1rem; }
+  .score-big { font-size:52px; font-weight:700; line-height:1; }
+  .score-big.great { color:var(--indigo); }
+  .score-big.ok    { color:var(--amber); }
+  .score-big.retry { color:#E24B4A; }
+  .score-msg { font-size:15px; color:var(--gray-600); margin-top:8px; margin-bottom:1.5rem; }
+  .retry-btn { padding:10px 24px; font-size:14px; font-family:var(--font); font-weight:500; border:1px solid var(--indigo); border-radius:100px; background:var(--indigo-lt); color:var(--indigo-dk); cursor:pointer; transition:all 0.15s; }
+  .retry-btn:hover { background:var(--indigo); color:#fff; }
+</style>
+</head>
+<body>
+<div class="module">
+
+  <div class="module-header">
+    <div class="header-icon">
+      <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M12 8v4M12 16h.01"/></svg>
+    </div>
+    <div style="flex:1">
+      <div class="header-text">
+        <h1>Law &amp; Ethics for Health Professions — Chapter 2</h1>
+        <p>Making Ethical Decisions &nbsp;·&nbsp; Judson, Harrison &amp; Albright, 10th Ed. &nbsp;·&nbsp; 6 sections &nbsp;·&nbsp; 20 flashcards &nbsp;·&nbsp; 10-question quiz</p>
+      </div>
+      <div class="progress-wrap">
+        <div class="progress-bg"><div class="progress-fill" id="prog-fill"></div></div>
+        <div class="progress-label" id="prog-label">0%</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="nav-row" role="tablist">
+    <button class="tab active" onclick="showSec('overview',this)">Overview</button>
+    <button class="tab" onclick="showSec('maslow',this)">Maslow &amp; needs</button>
+    <button class="tab" onclick="showSec('values',this)">Value development</button>
+    <button class="tab" onclick="showSec('theories',this)">Ethical theories</button>
+    <button class="tab" onclick="showSec('steps',this)">Ethical problem-solving</button>
+    <button class="tab" onclick="showSec('principles',this)">Healthcare ethics principles</button>
+    <button class="tab" onclick="showSec('flashcards',this)">Flashcards</button>
+    <button class="tab" onclick="showSec('quiz',this)">Quiz</button>
+  </div>
+
+  <!-- ════════ OVERVIEW ════════ -->
+  <div class="section active" id="sec-overview">
+    <div class="card">
+      <div class="card-title" style="color:var(--indigo)">Chapter 2 — Learning Outcomes</div>
+      <div style="display:flex;flex-direction:column;gap:6px;margin-bottom:12px">
+        <div class="vs-item"><div class="vs-head" style="color:var(--indigo)">2.1 — Need and value development theories</div><div class="vs-body">Describe and compare Maslow's hierarchy of human needs with the value development theories of Piaget and Kohlberg; explain how these shape ethical decision-making</div></div>
+        <div class="vs-item"><div class="vs-head" style="color:var(--blue)">2.2 — Ethical reasoning frameworks</div><div class="vs-body">Identify the major principles of consequence-oriented (teleological/utilitarian), duty-oriented (deontological/Kantian), and virtue ethics reasoning — the three dominant frameworks for ethical decision-making</div></div>
+        <div class="vs-item"><div class="vs-head" style="color:var(--teal)">2.3 — Principles of healthcare ethics</div><div class="vs-body">Define the seven basic principles of healthcare ethics: autonomy, beneficence, nonmaleficence, justice, confidentiality, role fidelity, and veracity</div></div>
+      </div>
+      <div class="tip indigo"><strong>Chapter purpose:</strong> Chapter 2 provides the theoretical foundation for ethical decision-making. Understanding WHY people make the choices they do (need/value theories) and HOW to reason through ethical problems (frameworks and principles) equips healthcare practitioners to navigate complex situations with confidence.</div>
+    </div>
+    <div class="card">
+      <div class="card-title" style="color:var(--navy,#0F2040)">At a Glance — Three Major Ethical Frameworks</div>
+      <div class="three-col">
+        <div class="vs-item" style="border-color:var(--teal)">
+          <div class="vs-head" style="color:var(--teal)">Teleological / Consequentialist</div>
+          <div class="vs-body">Judge an action by its <strong>outcomes</strong>. "Does the end justify the means?" Includes utilitarianism — greatest good for the greatest number. Key thinkers: Bentham, Mill.</div>
+        </div>
+        <div class="vs-item" style="border-color:var(--amber)">
+          <div class="vs-head" style="color:var(--amber)">Deontological / Duty-oriented</div>
+          <div class="vs-body">Judge an action by its <strong>inherent rightness or wrongness</strong>, regardless of outcome. Some acts are always wrong. The categorical imperative. Key thinker: Immanuel Kant.</div>
+        </div>
+        <div class="vs-item" style="border-color:var(--violet)">
+          <div class="vs-head" style="color:var(--violet)">Virtue ethics</div>
+          <div class="vs-body">Focus on the <strong>character of the moral agent</strong>. A person of good character (wisdom, justice, courage) will make ethical decisions naturally. Key thinker: Alasdair MacIntyre.</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ════════ MASLOW ════════ -->
+  <div class="section" id="sec-maslow">
+    <div class="card">
+      <div class="card-title" style="color:var(--indigo)">Maslow's Hierarchy of Human Needs</div>
+      <div class="tip indigo" style="margin-bottom:14px"><strong>Theory:</strong> Human behavior is based on specific human needs that must often be met in a specific order. Abraham Maslow is the best-known psychologist for this theory. Lower-level needs must be substantially met before higher-level needs become motivating. The five needs are commonly represented as a pyramid.</div>
+      <div class="two-col">
+        <div>
+          <div class="pyramid">
+            <div class="pyr-level" style="background:var(--violet);color:#fff;margin:0 22%">
+              <div class="pyr-num">5</div>
+              <div><div class="pyr-title">Self-Actualization</div><div class="pyr-body">A state of self-fulfillment; reaching one's full potential; purpose and meaning</div></div>
+            </div>
+            <div class="pyr-level" style="background:var(--blue);color:#fff;margin:0 14%">
+              <div class="pyr-num">4</div>
+              <div><div class="pyr-title">Esteem</div><div class="pyr-body">Need to develop a sense of worth; recognition, achievement, respect from self and others</div></div>
+            </div>
+            <div class="pyr-level" style="background:var(--teal);color:#fff;margin:0 7%">
+              <div class="pyr-num">3</div>
+              <div><div class="pyr-title">Love &amp; Belonging</div><div class="pyr-body">Need to obtain and give affection; friendship, intimacy, family, sense of connection</div></div>
+            </div>
+            <div class="pyr-level" style="background:var(--amber);color:#fff">
+              <div class="pyr-num">2</div>
+              <div><div class="pyr-title">Safety &amp; Security</div><div class="pyr-body">Need for a safe and secure environment; freedom from fear, stability, order, predictability</div></div>
+            </div>
+            <div class="pyr-level" style="background:var(--indigo-dk);color:#fff">
+              <div class="pyr-num">1</div>
+              <div><div class="pyr-title">Physiological Needs</div><div class="pyr-body"><strong>Most basic — must be met first:</strong> food, water, sleep, shelter, warmth, air, clothing, sex</div></div>
+            </div>
+          </div>
+        </div>
+        <div>
+          <div style="font-size:13px;font-weight:600;color:var(--gray-700);margin-bottom:8px">Two categories of needs:</div>
+          <div style="display:flex;flex-direction:column;gap:6px;margin-bottom:12px">
+            <div class="vs-item" style="border-color:var(--amber)">
+              <div class="vs-head" style="color:var(--amber)">Deficiency needs (D-needs) — Levels 1–3</div>
+              <div class="vs-body">Arise from a lack of something. When deficiency needs are not met, the person feels tension and is motivated to fulfill them. Includes: <strong>physiological needs</strong> (food, water, sleep), <strong>safety needs</strong> (secure environment, stability), and <strong>love/belonging</strong> (affection, relationships). These are motivating only when deficient.</div>
+            </div>
+            <div class="vs-item" style="border-color:var(--violet)">
+              <div class="vs-head" style="color:var(--violet)">Being needs (B-needs) — Levels 4–5</div>
+              <div class="vs-body">Arise from the desire to grow as a person, not from a lack. Includes: <strong>esteem</strong> (sense of worth, recognition, respect) and <strong>self-actualization</strong> (achieving full potential, purpose). These become motivating once D-needs are substantially met. Most people never fully reach self-actualization.</div>
+            </div>
+          </div>
+          <div class="tip indigo"><strong>Healthcare application:</strong> A patient whose D-needs are unmet (in pain, afraid, isolated) cannot engage with higher-level health promotion goals. Effective healthcare addresses the whole person — physical needs first, then safety and belonging, then building toward self-management and flourishing. Maslow explains why social determinants of health (poverty, housing insecurity, violence) profoundly affect health outcomes.</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ════════ VALUE DEVELOPMENT ════════ -->
+  <div class="section" id="sec-values">
+    <div class="two-col">
+      <div class="card">
+        <div class="card-title" style="color:var(--teal)">Piaget's Stages of Cognitive Development</div>
+        <div class="tip teal" style="margin-bottom:12px"><strong>Jean Piaget</strong> (Swiss psychologist, 1896–1980): Individuals develop personal value systems in stages as they grow. Piaget identified four stages of cognitive development, each with its own logic and understanding of rules and morality.</div>
+        <div style="display:flex;flex-direction:column;gap:0">
+          <div class="piaget-row">
+            <div class="piaget-dot" style="background:var(--indigo-dk)"></div>
+            <div class="piaget-stage">Stage 1: Sensorimotor<br><span style="font-size:11px;color:var(--gray-400);font-weight:400">Birth to 2 years</span></div>
+            <div class="piaget-body">Children learn through sensory experiences and motor actions. No symbolic thinking yet. Morality is entirely external — rules come from adults and are absolute. No genuine understanding of right or wrong as concepts.</div>
+          </div>
+          <div class="piaget-row">
+            <div class="piaget-dot" style="background:var(--amber)"></div>
+            <div class="piaget-stage">Stage 2: Preoperational<br><span style="font-size:11px;color:var(--gray-400);font-weight:400">Ages 2–7</span></div>
+            <div class="piaget-body">Children develop language and symbolic thinking. Moral judgment is egocentric and rule-bound ("heteronomous morality"). Rules are sacred and fixed; breaking a rule is wrong regardless of intent. Punishment is inevitable for wrongdoing ("immanent justice").</div>
+          </div>
+          <div class="piaget-row">
+            <div class="piaget-dot" style="background:var(--teal)"></div>
+            <div class="piaget-stage">Stage 3: Concrete Operational<br><span style="font-size:11px;color:var(--gray-400);font-weight:400">Ages 7–12</span></div>
+            <div class="piaget-body">Children develop logical thinking about concrete objects and events. Moral thinking becomes more flexible ("autonomous morality"). Intent matters — accidental wrongdoing is judged less harshly than intentional acts. Rules can be negotiated and changed by mutual agreement.</div>
+          </div>
+          <div class="piaget-row" style="border-bottom:none">
+            <div class="piaget-dot" style="background:var(--violet)"></div>
+            <div class="piaget-stage">Stage 4: Formal Operational<br><span style="font-size:11px;color:var(--gray-400);font-weight:400">Age 12+</span></div>
+            <div class="piaget-body">Abstract thinking and hypothetical reasoning develop. Moral reasoning becomes fully autonomous — individuals can consider abstract principles, think about justice and rights, and reason about situations they have not personally experienced. Foundation for adult ethical reasoning.</div>
+          </div>
+        </div>
+      </div>
+      <div class="card">
+        <div class="card-title" style="color:var(--violet)">Kohlberg's Levels of Moral Development</div>
+        <div class="tip violet" style="margin-bottom:12px"><strong>Lawrence Kohlberg</strong> (American psychologist, 1927–1987): Extended Piaget's work into a six-stage model of moral development spanning childhood through adulthood. Three levels, each containing two stages.</div>
+        <div style="display:flex;flex-direction:column;gap:6px">
+          <div class="kohl-level" style="background:var(--amber-lt);color:var(--amber-dk)">
+            <div class="kohl-label">Level 1</div>
+            <div class="kohl-name">Pre-Conventional Morality</div>
+            <div class="kohl-body"><strong>Age range:</strong> Roughly ages 4–10. Moral reasoning is based entirely on self-interest and avoiding punishment. Right = what benefits me or avoids punishment.<br><br><strong>Stage 1 — Obedience/Punishment Orientation:</strong> "I must follow rules to avoid punishment." Right and wrong are determined by consequences to the self — not by abstract principles.<br><br><strong>Stage 2 — Self-Interest/Reward Orientation:</strong> "What's in it for me?" Acts are right if they satisfy one's own needs. Beginning of reciprocity — "I'll scratch your back if you scratch mine" — but for personal benefit, not genuine fairness.</div>
+          </div>
+          <div class="kohl-level" style="background:var(--teal-lt);color:var(--teal-dk)">
+            <div class="kohl-label">Level 2</div>
+            <div class="kohl-name">Conventional Morality</div>
+            <div class="kohl-body"><strong>Age range:</strong> Roughly ages 10–adult; most adults stay here. Moral reasoning is based on social expectations and rules.<br><br><strong>Stage 3 — Good Interpersonal Relationships:</strong> "I want to be a good person and be seen as good." Right actions are those that meet the expectations of one's family, group, or community — "the good boy/girl" orientation.<br><br><strong>Stage 4 — Maintaining Social Order:</strong> "The rules exist for good reasons and must be followed." Focus on law, duty, and authority. Right behavior = obeying laws and fulfilling social obligations to maintain order.</div>
+          </div>
+          <div class="kohl-level" style="background:var(--violet-lt);color:var(--violet-dk)">
+            <div class="kohl-label">Level 3</div>
+            <div class="kohl-name">Post-Conventional Morality</div>
+            <div class="kohl-body"><strong>Age range:</strong> Not everyone reaches this level. Moral reasoning is based on abstract principles and social contracts beyond any specific society's laws.<br><br><strong>Stage 1 (Stage 5) — Social Contract &amp; Individual Rights:</strong> Laws are tools society uses to promote general welfare; unjust laws should be changed through democratic processes. Individual rights may supersede specific laws.<br><br><strong>Stage 2 (Stage 6) — Universal Ethical Principles:</strong> Actions guided by self-chosen, abstract principles (justice, human dignity, equality) that apply universally, regardless of law or social convention. Rare; exemplified by figures like Gandhi and Martin Luther King Jr.</div>
+          </div>
+        </div>
+        <div class="tip violet"><strong>Healthcare relevance:</strong> Most adults reason at Level 2 (conventional morality). Healthcare ethics often demands Level 3 reasoning — recognizing when a law or policy conflicts with a patient's fundamental rights or universal principles of justice and dignity. Understanding Kohlberg helps practitioners recognize WHY ethical disagreements occur.</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ════════ ETHICAL THEORIES ════════ -->
+  <div class="section" id="sec-theories">
+    <div class="card">
+      <div class="card-title" style="color:var(--blue)">Three Major Ethical Reasoning Frameworks</div>
+      <div style="display:flex;flex-direction:column;gap:8px">
+        <div class="theory-card" style="background:var(--teal-lt);color:var(--teal-dk)">
+          <div class="theory-icon">⚖️</div>
+          <div class="theory-tag">Teleological / Consequentialist</div>
+          <div class="theory-name">Consequence-Oriented Theory (Utilitarianism)</div>
+          <div class="theory-body">
+            <strong>Core principle:</strong> The rightness of a decision is judged entirely by its <strong>outcome or consequences</strong>. An action is ethical if it produces good outcomes; unethical if it produces bad outcomes. The question to ask is "What will result from this action?"<br><br>
+            <strong>Act-utilitarianism:</strong> Judge each individual act by its specific consequences in each unique situation. The right act in a situation is the one that produces the most good (or least harm) in that particular instance. Flexible but potentially inconsistent — the same type of action could be right in one situation and wrong in another.<br><br>
+            <strong>Rule-utilitarianism:</strong> Rather than evaluating each act individually, identify rules that, when followed consistently, produce the best outcomes overall. "Follow the rule that generally leads to the most good." More predictable and consistent than act-utilitarianism.<br><br>
+            <strong>Principle of utility:</strong> The rule used to make a decision brings about <strong>positive results when generalized to a wide variety of situations</strong>. Requires that consequences be weighed, alternatives compared, and the option producing the most benefit chosen.<br><br>
+            <strong>Healthcare application:</strong> Triage decisions in mass casualty events (greatest good for greatest number), public health resource allocation, cost-benefit analysis of treatments. Potential criticism: a utilitarian calculus could justify harming a few for the benefit of many — raising serious ethical concerns in individual patient care.
+          </div>
+        </div>
+        <div class="theory-card" style="background:var(--amber-lt);color:var(--amber-dk)">
+          <div class="theory-icon">📜</div>
+          <div class="theory-tag">Deontological / Duty-Oriented</div>
+          <div class="theory-name">Duty-Oriented Theory (Kantian Ethics)</div>
+          <div class="theory-body">
+            <strong>Core principle:</strong> Focuses on the <strong>essential rightness or wrongness of an act itself</strong>, not its consequences. Some actions are inherently right or wrong, regardless of their outcomes. The question to ask is "Is this action inherently right or wrong?"<br><br>
+            <strong>Founder — Immanuel Kant (1724–1804):</strong> German philosopher who argued that moral duty is determined by reason alone, not by consequences, emotions, or personal advantage.<br><br>
+            <strong>The Categorical Imperative:</strong> Kant's guiding principle for all moral decision-making. "No exceptions (categorical) from the rule (imperative)." Two primary formulations:<br>
+            (1) Act only according to maxims you could will to become universal laws — "What if everyone did this?" If universalizing the action leads to contradiction or harm, it is immoral.<br>
+            (2) Treat people always as ends in themselves, never merely as means — respect the inherent dignity and autonomy of every person. Never use people as tools for your own goals.<br><br>
+            <strong>Healthcare application:</strong> Informed consent is fundamentally Kantian — patients must be treated as rational autonomous agents, never deceived or used purely as means to research or treatment goals. The duty to maintain confidentiality, to tell the truth, and to keep promises are deontological obligations. Criticism: a strict deontologist might refuse to lie even to save a life — seen by many as too rigid.
+          </div>
+        </div>
+        <div class="theory-card" style="background:var(--violet-lt);color:var(--violet-dk)">
+          <div class="theory-icon">🌟</div>
+          <div class="theory-tag">Virtue Ethics</div>
+          <div class="theory-name">Character-Based Theory (Virtue Ethics)</div>
+          <div class="theory-body">
+            <strong>Core principle:</strong> Focuses on the <strong>traits, characteristics, and virtues a moral person should have</strong>. Rather than asking "What rule should I follow?" or "What outcome will this produce?", virtue ethics asks "What kind of person should I be?" A person of good character will naturally make good ethical decisions.<br><br>
+            <strong>Key virtues in healthcare:</strong> Practical wisdom (phronesis) — the ability to discern the right course of action in complex situations; Sense of justice — treating all patients fairly; Courage — the willingness to speak up, blow the whistle, or advocate for patients even when it is uncomfortable; Compassion, honesty, humility, integrity, and caring.<br><br>
+            <strong>Best-known virtue ethicist — Alasdair MacIntyre:</strong> Contemporary philosopher who revived virtue ethics as a framework. Argued that virtues are embedded in practices and communities — professional virtues are cultivated through participation in the healthcare community.<br><br>
+            <strong>Criticism:</strong> Virtue ethics relies on past moral traditions for guidance on what constitutes a "virtue." Critics worry that traditional moral norms embedded in past practices may not provide the right answers to new or unprecedented ethical challenges (e.g., genetic engineering, AI in medicine).<br><br>
+            <strong>Healthcare application:</strong> Professionalism — the commitment to upholding the virtues expected of healthcare practitioners — is fundamentally virtue-based. Character education in medical and health professions schools draws heavily on virtue ethics.
+          </div>
+        </div>
+      </div>
+      <div class="tip indigo"><strong>Comparing the three frameworks in a healthcare scenario:</strong> A terminally ill patient asks their physician to help them end their life.<br>
+        <em>Consequentialist:</em> Would ending the patient's suffering produce more good than harm overall? If so, it may be justified.<br>
+        <em>Deontological:</em> Is physician-assisted death inherently wrong? Kant would argue we cannot treat life as something to be ended by another's will, and the categorical imperative may prohibit it.<br>
+        <em>Virtue ethics:</em> What would a compassionate, wise, courageous physician — one embodying all the virtues of the profession — do in this situation?<br>
+        These frameworks often lead to different conclusions — which is why bioethics discussions require all three perspectives.</div>
+    </div>
+  </div>
+
+  <!-- ════════ ETHICAL PROBLEM-SOLVING ════════ -->
+  <div class="section" id="sec-steps">
+    <div class="card">
+      <div class="card-title" style="color:var(--green)">Steps in Ethical Problem Solving</div>
+      <div class="tip green" style="margin-bottom:14px">Several steps are common to all ethical frameworks. This systematic process should be followed by healthcare professionals when facing ethical dilemmas. No single framework is required — the practitioner selects the most appropriate approach at Step 4.</div>
+      <div style="display:flex;flex-direction:column;gap:0">
+        <div class="step-row">
+          <div class="step-num" style="background:var(--teal-lt);color:var(--teal-dk)">1</div>
+          <div>
+            <div class="step-title">Describe the problem</div>
+            <div class="step-body">Fully characterize the ethical issue before attempting to solve it. Answer four questions: <strong>(1) What exactly is the problem?</strong> State it clearly and specifically. <strong>(2) What principles are involved?</strong> Which of the seven healthcare ethics principles apply? <strong>(3) Who will be affected by the decision?</strong> Identify all stakeholders — patient, family, provider, institution, community. <strong>(4) Who is ultimately in charge of making the decision?</strong> Is this the patient's decision (autonomy)? The physician's? An ethics committee's?</div>
+          </div>
+        </div>
+        <div class="step-row">
+          <div class="step-num" style="background:var(--blue-lt);color:var(--blue-dk)">2</div>
+          <div>
+            <div class="step-title">Collect the facts</div>
+            <div class="step-body">Gather all relevant information while rigorously <strong>differentiating facts from opinions</strong>. Ask: <strong>Are there any legal problems?</strong> (Does any law govern this situation?) <strong>Has this problem been solved before?</strong> (What precedent exists — in law or in institutional policy?) <strong>What documentation exists?</strong> (What does the patient's chart say? Are there advance directives? What does the consent form specify?) Incomplete fact-gathering is the most common cause of poor ethical decisions.</div>
+          </div>
+        </div>
+        <div class="step-row">
+          <div class="step-num" style="background:var(--green-lt);color:var(--green-dk)">3</div>
+          <div>
+            <div class="step-title">List the options</div>
+            <div class="step-body">Generate as many possible courses of action as possible — <strong>list ALL options, even those that seem unlikely or imperfect</strong>. Brainstorming broadly at this stage prevents tunnel vision toward a premature solution. Include options from different ethical frameworks (utilitarian option, deontological option, virtue-based option) to ensure all perspectives are represented.</div>
+          </div>
+        </div>
+        <div class="step-row">
+          <div class="step-num" style="background:var(--amber-lt);color:var(--amber-dk)">4</div>
+          <div>
+            <div class="step-title">Evaluate the potential options</div>
+            <div class="step-body">For each option generated in Step 3, systematically analyze: <strong>Who benefits?</strong> (Which stakeholders gain?) <strong>Who does not benefit?</strong> (Who is harmed or disadvantaged?) <strong>What principles are maintained?</strong> (Which of the seven healthcare ethics principles does this option honor?) <strong>What principles may need to be sacrificed?</strong> (Which principles are in tension? Can all be honored simultaneously?) <strong>Which ethical framework applies?</strong> Are you using utilitarianism (greatest good), duty-oriented theory (inherent rightness), or virtue ethics (character)? This step is where the three frameworks are explicitly applied to the specific situation.</div>
+          </div>
+        </div>
+        <div class="step-row">
+          <div class="step-num" style="background:var(--violet-lt);color:var(--violet-dk)">5</div>
+          <div>
+            <div class="step-title">Make your decision and act</div>
+            <div class="step-body">Select the best option identified in Step 4 and <strong>implement it decisively</strong>. Document the decision and the reasoning process. Communicate clearly with all affected parties. Note that in healthcare, delay itself can be a form of harm — timely action is part of ethical practice. Ensure all required legal formalities (consent, documentation, consultation) are completed.</div>
+          </div>
+        </div>
+        <div class="step-row" style="border-bottom:none">
+          <div class="step-num" style="background:var(--slate-lt);color:var(--slate-dk)">6</div>
+          <div>
+            <div class="step-title">Assess the results</div>
+            <div class="step-body">After a reasonable period, <strong>evaluate the outcomes of the decision</strong>. Did the action produce the intended results? Were there unintended consequences? What would you do differently? This reflective step closes the ethical decision-making loop and builds professional wisdom over time. Ethical decision-making is not a one-time event but an ongoing process of learning and refinement.</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ════════ HEALTHCARE ETHICS PRINCIPLES ════════ -->
+  <div class="section" id="sec-principles">
+    <div class="card">
+      <div class="card-title" style="color:var(--indigo)">Seven Principles of Healthcare Ethics</div>
+      <div class="tip indigo" style="margin-bottom:14px">These seven principles form the practical ethical framework used in day-to-day healthcare decision-making. Together they represent the core ethical obligations of every healthcare practitioner regardless of specialty or setting.</div>
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px">
+        <div class="prin-card" style="border-color:var(--violet)">
+          <div class="prin-icon">🙋</div>
+          <div class="prin-title" style="color:var(--violet)">1. Autonomy / Self-Determination</div>
+          <div class="prin-latin"><em>autos</em> (self) + <em>nomos</em> (law)</div>
+          <div class="prin-body">The capacity to be one's own person — to make decisions on one's own reasons without being manipulated or coerced. Three requirements: <strong>(1) Competency</strong> — the patient must have decision-making capacity (understand information, appreciate consequences, reason, and communicate); <strong>(2) Ability to act on the decision</strong> — the patient must be free to implement their choice; <strong>(3) Respect for the autonomy of others</strong> — the practitioner must honor the patient's decision even if they disagree.<br><br>Autonomy is the foundation of informed consent. A competent adult patient has the absolute right to refuse any treatment, even life-saving treatment. When autonomy is compromised (unconsciousness, dementia, minors), surrogates make decisions on the patient's behalf.</div>
+        </div>
+        <div class="prin-card" style="border-color:var(--green)">
+          <div class="prin-icon">❤️</div>
+          <div class="prin-title" style="color:var(--green)">2. Beneficence</div>
+          <div class="prin-latin">Latin: <em>beneficentia</em> — doing good</div>
+          <div class="prin-body">The obligation to perform acts that help people stay healthy or recover from illness, and to <strong>promote patient health above any other considerations</strong>. Beneficence is the positive duty to act in the patient's best interest — to actively do good, not merely to avoid harm.<br><br>In practice: choosing the most effective treatment, providing complete information so the patient can make a good decision, advocating for the patient's needs within the healthcare system, and ensuring follow-up care.<br><br>Beneficence can create tension with autonomy when the practitioner believes a patient's choice (e.g., refusing treatment) is not in their best interest — the principle of beneficence does NOT override autonomy in a competent adult.</div>
+        </div>
+        <div class="prin-card" style="border-color:var(--red)">
+          <div class="prin-icon">🚫</div>
+          <div class="prin-title" style="color:var(--red)">3. Nonmaleficence</div>
+          <div class="prin-latin"><em>Primum non nocere</em> — "First, do no harm"</div>
+          <div class="prin-body">The duty to <strong>do no harm</strong> to the patient — the most ancient principle in medical ethics, rooted in the Hippocratic tradition. Technology has made this principle more difficult: many drugs and treatments have the power to heal but also carry risks of serious side effects.<br><br>Key rule: <strong>The benefit to the patient must always outweigh the harm.</strong> This is the basis for risk-benefit analysis in clinical decision-making — a treatment with serious side effects may still be justified if the benefit clearly outweighs the harm. It is also the foundation for the principle of double effect (an action that produces both good and harmful effects may be permissible if the good effect is intended and the benefit is proportionate).<br><br>In practice: avoiding unnecessary procedures, monitoring for adverse effects, not prescribing medications that carry unacceptable risk, and ensuring proper technique to avoid iatrogenic (practitioner-caused) harm.</div>
+        </div>
+        <div class="prin-card" style="border-color:var(--blue)">
+          <div class="prin-icon">⚖️</div>
+          <div class="prin-title" style="color:var(--blue)">4. Justice</div>
+          <div class="prin-latin">Latin: <em>justitia</em> — fairness, rightfulness</div>
+          <div class="prin-body">What is <strong>due an individual</strong> — the fair, equitable, and appropriate treatment of all persons. In healthcare, justice encompasses both individual fairness and systemic equity.<br><br><strong>Three key concepts:</strong><br><strong>Social determinants of health:</strong> Non-medical factors (income, education, housing, neighborhood) that powerfully shape health outcomes. Justice requires addressing these root causes, not just treating disease.<br><strong>Health disparity:</strong> Preventable differences in health outcomes that are closely linked to social, economic, and environmental disadvantages. Racial, ethnic, and socioeconomic disparities in healthcare are major justice issues.<br><strong>Health equity:</strong> The principle that everyone should have a fair opportunity to attain their full health potential, not disadvantaged by social factors. Goal: equal access to quality care.<br><br>The justice debate: Some argue that everyone is entitled to healthcare regardless of ability to pay. Others argue individuals must take responsibility for their lifestyle choices before claiming a right to care. Both perspectives have legitimate ethical foundations.</div>
+        </div>
+        <div class="prin-card" style="border-color:var(--teal)">
+          <div class="prin-icon">🔒</div>
+          <div class="prin-title" style="color:var(--teal)">5. Confidentiality</div>
+          <div class="prin-latin">Latin: <em>confidere</em> — to trust fully</div>
+          <div class="prin-body">Healthcare professionals must <strong>always protect patient privacy</strong>. Confidentiality is both an ethical obligation and a legal requirement.<br><br><strong>HIPAA (Health Insurance Portability and Accountability Act):</strong> Mandates the privacy and confidentiality of medical records. Protects "individually identifiable health information" (PHI). Applies to covered entities (providers, health plans, clearinghouses) and their business associates. Violations carry civil and criminal penalties.<br><br><strong>Special vulnerability of healthcare workers:</strong> Healthcare professionals are in the most likely position to violate confidentiality — they have access to patient information that others do not. This creates a heightened ethical obligation. Violations can occur inadvertently (hallway conversations, visible computer screens, discussing cases in elevators) or intentionally.<br><br>Exceptions where disclosure IS permitted: abuse reporting, communicable disease reporting, court orders, when the patient consents, and when disclosure is necessary to prevent imminent serious harm to others.</div>
+        </div>
+        <div class="prin-card" style="border-color:var(--amber)">
+          <div class="prin-icon">🎯</div>
+          <div class="prin-title" style="color:var(--amber)">6. Role Fidelity</div>
+          <div class="prin-latin">Latin: <em>fidelitas</em> — faithfulness</div>
+          <div class="prin-body">Healthcare practitioners have a <strong>specific scope of practice</strong> for which they are trained and licensed. Role fidelity requires being <strong>faithful to their role</strong> and NOT practicing in areas in which they are not licensed or competent.<br><br>Scope of practice is defined by: (1) state licensing laws — what is legally permitted; (2) professional standards — what the profession considers appropriate; (3) institutional policy — what the specific employer authorizes; (4) individual competency — what the specific practitioner is actually trained to do safely.<br><br>Role fidelity is violated when: a medical assistant performs procedures outside their scope, a nurse practices medicine, a technician interprets results without authorization, or any practitioner fails to refer when a case exceeds their competency. Scope violations create legal liability and patient safety risks.<br><br>Role fidelity also means not abandoning the responsibilities of one's role — showing up, being prepared, and fulfilling all professional obligations.</div>
+        </div>
+        <div class="prin-card" style="border-color:var(--rose);grid-column:span 2">
+          <div class="prin-icon">💬</div>
+          <div class="prin-title" style="color:var(--rose)">7. Veracity</div>
+          <div class="prin-latin">Latin: <em>veritas</em> — truth</div>
+          <div class="prin-body">Truth-telling. The obligation to be honest with patients, colleagues, and all parties in the healthcare relationship. Veracity has always had a somewhat ambiguous place in healthcare — historically, physicians sometimes withheld difficult truths to protect patients from distress.<br><br>Contemporary healthcare ethics firmly supports veracity: patients have a right to truthful information about their diagnosis, prognosis, and treatment options as the foundation of autonomous decision-making. A patient cannot make an informed consent without truthful disclosure.<br><br><strong>The placebo debate:</strong> Consider the role of placebos — substances or procedures with no therapeutic value given to patients who believe they are receiving treatment. Is it ethical to deceive a patient if the deception produces a therapeutic benefit (placebo effect)? Strict veracity would prohibit any deception. A more flexible interpretation might permit "open-label placebos" (patient knows it is a placebo) or justify minor deceptions when the benefit clearly outweighs the harm to trust.<br><br>Veracity also applies to: disclosing medical errors to patients, being truthful with colleagues about limitations of one's competence, and accurate documentation in medical records.</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ════════ FLASHCARDS ════════ -->
+  <div class="section" id="sec-flashcards">
+    <button class="fc-shuffle" onclick="shuffleCards()">⇄ Shuffle cards</button>
+    <div class="fc-nav">
+      <button class="fc-btn" onclick="prevCard()">&#8592;</button>
+      <div class="fc-counter" id="fc-counter">1 / 20</div>
+      <button class="fc-btn" onclick="nextCard()">&#8594;</button>
+    </div>
+    <div class="flip-wrap" onclick="flipCard()">
+      <div class="flip-inner" id="fc-inner">
+        <div class="flip-front"><div class="flip-term" id="fc-term">Nonmaleficence</div><div class="flip-hint">click to reveal</div></div>
+        <div class="flip-back"><div class="flip-def" id="fc-def">The duty to "do no harm" — benefit must always outweigh harm; the patient must not be made worse by treatment</div><div class="flip-ex" id="fc-ex">Latin: primum non nocere ("First, do no harm"); rooted in Hippocratic tradition; basis for risk-benefit analysis in clinical decisions</div></div>
+      </div>
+    </div>
+    <div style="font-size:12px;color:var(--gray-400);text-align:center;margin-top:10px">Click to flip · Arrows to navigate</div>
+  </div>
+
+  <!-- ════════ QUIZ ════════ -->
+  <div class="section" id="sec-quiz">
+    <div class="card" id="quiz-card">
+      <div class="quiz-progress" id="quiz-dots"></div>
+      <div class="quiz-q-text" id="quiz-q"></div>
+      <div class="quiz-opts" id="quiz-opts"></div>
+      <div id="quiz-fb" style="display:none"></div>
+      <button class="quiz-next" id="quiz-next" onclick="nextQ()" style="display:none">Next question →</button>
+    </div>
+  </div>
+
+</div>
+<script>
+const SECS=['overview','maslow','values','theories','steps','principles','flashcards','quiz'];
+const visited=new Set(['overview']);
+function showSec(id,btn){
+  SECS.forEach(s=>document.getElementById('sec-'+s).classList.remove('active'));
+  document.querySelectorAll('.nav-row .tab').forEach(b=>b.classList.remove('active'));
+  document.getElementById('sec-'+id).classList.add('active'); btn.classList.add('active');
+  visited.add(id);
+  const pct=Math.round((visited.size/SECS.length)*100);
+  document.getElementById('prog-fill').style.width=pct+'%';
+  document.getElementById('prog-label').textContent=pct+'%';
+  if(id==='flashcards') renderCard();
+  if(id==='quiz'&&!quizStarted) startQuiz();
+}
+
+let allCards=[
+  {term:'Nonmaleficence',def:'The duty to "do no harm" — the benefit of treatment must always outweigh the harm',ex:'Latin: primum non nocere ("First, do no harm"); rooted in Hippocratic tradition; basis for risk-benefit analysis'},
+  {term:'Beneficence',def:'The duty to perform acts that help people stay healthy or recover from illness; promote patient health above all other considerations',ex:'Active duty to do good — not just avoid harm; can create tension with autonomy when patient refuses beneficial treatment'},
+  {term:'Autonomy / Self-determination',def:'The capacity to be one\'s own person; make decisions on one\'s own reasons without manipulation. Requires: competency, ability to act on the decision, and respect for others\' autonomy',ex:'Foundation of informed consent; competent adult can refuse any treatment even if life-saving; surrogates decide when autonomy is lost'},
+  {term:'Justice (healthcare)',def:'What is due an individual — fair, equitable treatment. Encompasses social determinants of health, health disparity, and health equity',ex:'Debate: Is healthcare a right (regardless of ability to pay) or must individuals take responsibility? Both perspectives have ethical foundations'},
+  {term:'Confidentiality',def:'The ethical and legal obligation to always protect patient privacy; healthcare professionals are most likely to violate this principle',ex:'HIPAA mandates PHI confidentiality; exceptions: abuse reporting, communicable disease, court orders, imminent serious harm to others'},
+  {term:'Role fidelity',def:'The obligation to be faithful to one\'s specific scope of practice and NOT practice in areas for which one is not licensed or competent',ex:'Scope defined by: state licensing law, professional standards, institutional policy, and individual competency; violations = liability + patient safety risk'},
+  {term:'Veracity',def:'Truth-telling; the obligation to be honest with patients, colleagues, and all parties; foundation of informed consent',ex:'Placebo debate: is deception ethical if it produces therapeutic benefit? Contemporary ethics strongly favors truthful disclosure'},
+  {term:'Maslow\'s D-needs vs. B-needs',def:'D-needs (Deficiency): Levels 1–3 — physiological, safety, love/belonging; motivating when absent. B-needs (Being): Levels 4–5 — esteem and self-actualization; motivating as growth desires',ex:'Healthcare application: address physiological needs first; patients in pain/fear cannot engage with higher-level health goals'},
+  {term:'Teleological / Consequentialist ethics',def:'Judges the rightness of a decision based entirely on its OUTCOMES; right action = the one that produces the most good (or least harm)',ex:'Act-utilitarianism: judge each act individually. Rule-utilitarianism: follow rules that generally produce the most good. Key thinkers: Bentham, Mill'},
+  {term:'Deontological / Duty-oriented ethics',def:'Focuses on the inherent rightness or wrongness of an act ITSELF, not consequences; some acts are always wrong regardless of outcome',ex:'Founded by Immanuel Kant; the Categorical Imperative: act only by maxims you could universalize AND treat people always as ends in themselves, never merely as means'},
+  {term:'Virtue ethics',def:'Focuses on the character traits, virtues, and characteristics a moral person should have; good character leads naturally to good decisions',ex:'Key virtues in healthcare: practical wisdom (phronesis), justice, courage, compassion, honesty. Best-known: Alasdair MacIntyre. Criticism: past traditions may not address new challenges'},
+  {term:'Categorical Imperative (Kant)',def:'The guiding principle for all deontological decision-making: "No exceptions (categorical) from the rule (imperative)"; two formulations: universalizability and humanity as end in itself',ex:'"Act only according to maxims you could will to become universal law" AND "Treat people always as ends in themselves, never merely as means to an end"'},
+  {term:'Principle of utility',def:'The rule used to make an ethical decision brings about positive results when generalized to a wide variety of situations',ex:'Used in rule-utilitarianism; different from act-utilitarianism which evaluates each act individually; focuses on consistent application of beneficial rules'},
+  {term:'Kohlberg — Pre-Conventional Morality (Level 1)',def:'Moral reasoning based entirely on self-interest and avoiding punishment; Stage 1: obedience/punishment; Stage 2: self-interest/reward ("What\'s in it for me?")',ex:'Typical in children ages 4–10; most adults have moved beyond this; actions are "right" only if they benefit the self or avoid punishment'},
+  {term:'Kohlberg — Conventional Morality (Level 2)',def:'Moral reasoning based on social expectations and rules; Stage 3: good interpersonal relationships ("good boy/girl"); Stage 4: maintaining social order (following laws/authority)',ex:'Most adults reason at this level; right behavior = meeting social expectations and obeying laws; foundation for most professional codes of conduct'},
+  {term:'Kohlberg — Post-Conventional Morality (Level 3)',def:'Moral reasoning based on abstract universal principles; Stage 5: social contract and individual rights; Stage 6: universal ethical principles transcending any specific law or society',ex:'Not everyone reaches this level; exemplified by figures like Gandhi and MLK who defied unjust laws based on universal principles of human dignity'},
+  {term:'Piaget\'s Formal Operational Stage',def:'Ages 12+; abstract thinking and hypothetical reasoning; fully autonomous moral reasoning; can consider justice, rights, and principles beyond personal experience',ex:'Foundation for adult ethical reasoning; contrast with preoperational stage (rules are absolute, intent doesn\'t matter) and concrete operational (intent begins to matter)'},
+  {term:'6 steps of ethical problem solving',def:'1. Describe problem → 2. Collect facts → 3. List options → 4. Evaluate options → 5. Make decision and act → 6. Assess results',ex:'Common to ALL ethical frameworks; Step 4 is where teleological, deontological, or virtue approaches are explicitly applied; Step 6 closes the reflective loop'},
+  {term:'Social determinants of health',def:'Non-medical factors — income, education, housing, neighborhood, social environment — that powerfully shape health outcomes and contribute to health disparities',ex:'Central to the principle of justice in healthcare; address root causes not just disease; poverty + poor housing → worse health outcomes regardless of medical care quality'},
+  {term:'Health equity',def:'The principle that everyone should have a fair opportunity to attain their full health potential, not disadvantaged by social circumstances',ex:'Contrast with health equality (giving everyone the same) vs. health equity (giving people what they need); justice principle in action'},
+];
+let fcIdx=0,fcFlipped=false;
+function renderCard(){
+  const c=allCards[fcIdx];
+  document.getElementById('fc-term').textContent=c.term;
+  document.getElementById('fc-def').textContent=c.def;
+  document.getElementById('fc-ex').textContent=c.ex;
+  document.getElementById('fc-counter').textContent=(fcIdx+1)+' / '+allCards.length;
+  document.getElementById('fc-inner').classList.remove('flipped'); fcFlipped=false;
+}
+function flipCard(){ fcFlipped=!fcFlipped; document.getElementById('fc-inner').classList.toggle('flipped',fcFlipped); }
+function nextCard(){ fcIdx=(fcIdx+1)%allCards.length; renderCard(); }
+function prevCard(){ fcIdx=(fcIdx-1+allCards.length)%allCards.length; renderCard(); }
+function shuffleCards(){
+  for(let i=allCards.length-1;i>0;i--){ const j=Math.floor(Math.random()*(i+1)); [allCards[i],allCards[j]]=[allCards[j],allCards[i]]; }
+  fcIdx=0; renderCard();
+}
+
+const QUIZ=[
+  {q:'A physician recommends chemotherapy knowing it will cause significant side effects but offers the best chance of cure. Which principle of healthcare ethics MOST directly governs this decision?',ans:'Nonmaleficence — the benefit must outweigh the harm; combined with beneficence — acting in the patient\'s best interest',opts:['Veracity — the physician must truthfully disclose all side effects before starting treatment','Role fidelity — the physician must practice only within their licensed scope of oncology','Nonmaleficence — the benefit must outweigh the harm; combined with beneficence — acting in the patient\'s best interest','Justice — the chemotherapy must be equally available to all patients regardless of income']},
+  {q:'A competent adult patient refuses a blood transfusion based on their religious beliefs, even though the physician believes the transfusion is life-saving. The principle of autonomy requires the physician to:',ans:'Respect the patient\'s decision and document the informed refusal — a competent adult\'s autonomous decision must be honored even if the physician disagrees',opts:['Override the patient\'s refusal because beneficence (doing good) supersedes autonomy when life is at stake','Seek an emergency court order to compel the transfusion without the patient\'s consent','Respect the patient\'s decision and document the informed refusal — a competent adult\'s autonomous decision must be honored even if the physician disagrees','Transfer the patient to another facility that will perform the transfusion against the patient\'s wishes']},
+  {q:'Immanuel Kant\'s Categorical Imperative holds that a moral action must be one that:',ans:'You could will to become a universal law AND that treats people always as ends in themselves, never merely as means',opts:['Produces the greatest good for the greatest number of people affected by the decision','Reflects the virtues and character traits expected of a morally good person in that profession','You could will to become a universal law AND that treats people always as ends in themselves, never merely as means','Conforms to the laws and social conventions of the society in which the practitioner works']},
+  {q:'A patient in severe pain (unmet physiological need at Maslow\'s Level 1) is presented with health promotion information about diet and exercise. According to Maslow\'s hierarchy, why is this approach likely to be ineffective?',ans:'Lower-level deficiency needs must be substantially met before higher-level needs can motivate behavior; pain is a D-need that dominates attention',opts:['The patient lacks the technical skills to implement dietary changes without professional guidance','The patient cannot exercise while in pain, making the fitness information impractical','Lower-level deficiency needs must be substantially met before higher-level needs can motivate behavior; pain is a D-need that dominates attention','The patient has not yet reached the formal operational stage of Piaget\'s development model']},
+  {q:'Lawrence Kohlberg\'s Level 3 (Post-Conventional Morality) is characterized by:',ans:'Moral reasoning based on abstract universal principles — such as human dignity and justice — that transcend specific laws or social norms',opts:['Following rules and laws to maintain social order and fulfill one\'s duty to society','Avoiding punishment and pursuing personal reward as the basis for moral choices','Moral reasoning based on abstract universal principles — such as human dignity and justice — that transcend specific laws or social norms','Seeking to be seen as a good person who meets the expectations of family and community']},
+  {q:'A healthcare administrator must allocate a limited number of ICU beds during a surge. She reasons that the beds should go to patients most likely to survive and benefit from intensive care, producing the best overall outcome for the hospital population. Which ethical framework is she primarily using?',ans:'Teleological / consequentialist (utilitarian) — judging the right action by its outcome: greatest good for the greatest number',opts:['Deontological — every patient has an equal and absolute duty-based right to ICU care regardless of prognosis','Virtue ethics — a compassionate and just administrator would make decisions based on character and wisdom','Teleological / consequentialist (utilitarian) — judging the right action by its outcome: greatest good for the greatest number','Role fidelity — the administrator must act within her specific scope of authority over bed management']},
+  {q:'Which step in the ethical problem-solving process involves explicitly asking "Who benefits from this decision? Who does not? What principles are maintained or sacrificed?"',ans:'Step 4 — Evaluate the potential options',opts:['Step 1 — Describe the problem and identify who is affected','Step 2 — Collect the facts and differentiate fact from opinion','Step 3 — List as many options as possible','Step 4 — Evaluate the potential options']},
+  {q:'A medical assistant provides patient care in an area she was not trained or authorized to perform. This violates which principle of healthcare ethics?',ans:'Role fidelity — practitioners must stay faithful to their specific scope of practice and not practice in unauthorized areas',opts:['Veracity — she is being dishonest about her qualifications with the patient','Beneficence — she is not performing acts that keep the patient healthy','Justice — the patient deserves equal quality of care from licensed practitioners','Role fidelity — practitioners must stay faithful to their specific scope of practice and not practice in unauthorized areas']},
+  {q:'The placebo debate in healthcare primarily creates ethical tension around which principle?',ans:'Veracity — whether deception (giving a placebo without full disclosure) is ever justified when it produces a therapeutic benefit',opts:['Nonmaleficence — placebos may cause harm if patients delay effective treatment','Autonomy — patients cannot make informed decisions if they know they are receiving a placebo','Beneficence — placebos by definition provide no direct therapeutic benefit to the patient','Veracity — whether deception (giving a placebo without full disclosure) is ever justified when it produces a therapeutic benefit']},
+  {q:'Virtue ethics is most concerned with:',ans:'The character, traits, and virtues of the moral agent — asking "What kind of person should I be?" rather than "What rule should I follow?" or "What outcome will result?"',opts:['Identifying the universal rules that must never be broken regardless of consequences','Calculating the likely outcomes of each possible action and choosing the one that maximizes benefit','The character, traits, and virtues of the moral agent — asking "What kind of person should I be?" rather than "What rule should I follow?" or "What outcome will result?"','Following the established legal and professional standards set by licensing authorities and professional organizations']},
+];
+let qIdx=0,score=0,results=[],quizStarted=false;
+function startQuiz(){ quizStarted=true; qIdx=0; score=0; results=[]; renderQ(); }
+function renderQ(){
+  const q=QUIZ[qIdx];
+  document.getElementById('quiz-dots').innerHTML=QUIZ.map((_,i)=>`<div class="q-dot ${i<results.length?(results[i]?'pass':'fail'):''}" title="Q${i+1}"></div>`).join('');
+  document.getElementById('quiz-q').textContent=(qIdx+1)+'. '+q.q;
+  document.getElementById('quiz-opts').innerHTML=q.opts.map(o=>`<button class="q-opt" onclick="checkAns(this,'${o.replace(/'/g,"\\'")}','${q.ans.replace(/'/g,"\\'")}')">${o}</button>`).join('');
+  const fb=document.getElementById('quiz-fb'); fb.style.display='none'; fb.className='q-fb';
+  document.getElementById('quiz-next').style.display='none';
+}
+function checkAns(btn,chosen,correct){
+  document.querySelectorAll('.q-opt').forEach(b=>{ b.disabled=true; if(b.textContent===correct) b.classList.add('correct'); });
+  const ok=chosen===correct;
+  if(ok){ score++; btn.classList.add('correct'); } else btn.classList.add('wrong');
+  results.push(ok);
+  document.getElementById('quiz-dots').innerHTML=QUIZ.map((_,i)=>`<div class="q-dot ${i<results.length?(results[i]?'pass':'fail'):''}" title="Q${i+1}"></div>`).join('');
+  const fb=document.getElementById('quiz-fb');
+  fb.style.display='block'; fb.className='q-fb '+(ok?'correct':'wrong');
+  fb.textContent=ok?'✓ Correct!':`✗ Correct answer: ${correct}`;
+  const nxt=document.getElementById('quiz-next');
+  nxt.style.display='inline-block';
+  nxt.textContent=qIdx===QUIZ.length-1?'See results':'Next question →';
+}
+function nextQ(){ qIdx++; if(qIdx>=QUIZ.length){ showScore(); return; } renderQ(); }
+function showScore(){
+  const pct=Math.round((score/QUIZ.length)*100);
+  const cls=pct>=80?'great':pct>=60?'ok':'retry';
+  const msg=pct>=90?'Excellent! Chapter 2 mastered.':pct>=70?'Good work! Review the ethical theories and principles sections.':'Keep studying — revisit Ethical Theories, Healthcare Principles, and Kohlberg\'s levels.';
+  document.getElementById('quiz-card').innerHTML=`<div class="score-wrap"><div class="score-big ${cls}">${score}/${QUIZ.length}</div><div style="font-size:13px;color:var(--gray-400);margin-top:4px">${pct}%</div><div class="score-msg">${msg}</div><button class="retry-btn" onclick="retakeQuiz()">Retake quiz</button></div>`;
+}
+function retakeQuiz(){
+  document.getElementById('quiz-card').innerHTML=`<div class="quiz-progress" id="quiz-dots"></div><div class="quiz-q-text" id="quiz-q"></div><div class="quiz-opts" id="quiz-opts"></div><div id="quiz-fb" style="display:none"></div><button class="quiz-next" id="quiz-next" onclick="nextQ()" style="display:none">Next question →</button>`;
+  qIdx=0; score=0; results=[]; renderQ();
+}
+</script>
+</body>
+</html>
